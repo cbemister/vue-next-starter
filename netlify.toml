@@ -1,0 +1,146 @@
+[build]
+  publish = ".output/public"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--prefix=/dev/null"
+
+# Production context
+[context.production]
+  command = "npm run build"
+  
+[context.production.environment]
+  NODE_ENV = "production"
+  NUXT_DEVTOOLS = "false"
+
+# Deploy preview context (for pull requests)
+[context.deploy-preview]
+  command = "npm run build"
+  
+[context.deploy-preview.environment]
+  NODE_ENV = "production"
+  NUXT_DEVTOOLS = "false"
+  AUTH_MODE = "mock"
+
+# Branch deploy context
+[context.branch-deploy]
+  command = "npm run build"
+
+# Redirects and rewrites
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers for security and performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+# Environment-specific settings
+[context.production.environment]
+  # These will be set in Netlify dashboard
+  # NEON_DATABASE_URL = "your-production-database-url"
+  # AUTH_SECRET = "your-production-auth-secret"
+  # AUTH_MODE = "real"
+  # SITE_URL = "https://your-domain.com"
+
+# Functions configuration
+[functions]
+  directory = ".netlify/functions"
+  node_bundler = "esbuild"
+
+# Plugin configuration
+[[plugins]]
+  package = "@netlify/plugin-lighthouse"
+  
+  [plugins.inputs.thresholds]
+    performance = 0.8
+    accessibility = 0.9
+    best-practices = 0.8
+    seo = 0.8
+
+[[plugins]]
+  package = "netlify-plugin-checklinks"
+  
+  [plugins.inputs]
+    skipPatterns = ["/admin", "/api"]
+    entryPoints = ["/", "/login", "/register"]
+
+# Form handling
+[build.processing]
+  skip_processing = false
+
+[build.processing.css]
+  bundle = true
+  minify = true
+
+[build.processing.js]
+  bundle = true
+  minify = true
+
+[build.processing.html]
+  pretty_urls = true
+
+[build.processing.images]
+  compress = true
+
+# Edge functions (if needed)
+# [[edge_functions]]
+#   function = "auth-middleware"
+#   path = "/dashboard/*"
+
+# Split testing (if needed)
+# [context.production]
+#   [context.production.split_tests]
+#     [context.production.split_tests.homepage]
+#       path = "/"
+#       branches = ["main", "feature-new-homepage"]
+
+# Dev server configuration for local development
+[dev]
+  command = "npm run dev"
+  port = 3000
+  publish = ".output/public"
+  autoLaunch = false
+
+# Large media configuration (if using Netlify Large Media)
+# [lfs]
+#   gitlfs = true
+

@@ -1,0 +1,160 @@
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    environment:
+      name: production
+      url: https://vue-nuxt-starter.netlify.app
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x'
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Run pre-deployment checks
+      run: |
+        npm run lint
+        npm run type-check
+        npm run test
+    
+    - name: Build for production
+      run: npm run build
+      env:
+        NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+        AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+        AUTH_MODE: ${{ secrets.AUTH_MODE }}
+        SITE_URL: ${{ secrets.SITE_URL }}
+        SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        AUTH0_DOMAIN: ${{ secrets.AUTH0_DOMAIN }}
+        AUTH0_CLIENT_ID: ${{ secrets.AUTH0_CLIENT_ID }}
+        AUTH0_CLIENT_SECRET: ${{ secrets.AUTH0_CLIENT_SECRET }}
+        GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+        GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+        GITHUB_CLIENT_ID: ${{ secrets.GITHUB_CLIENT_ID }}
+        GITHUB_CLIENT_SECRET: ${{ secrets.GITHUB_CLIENT_SECRET }}
+    
+    - name: Deploy to Netlify
+      uses: netlify/actions/cli@master
+      with:
+        args: deploy --prod --dir=.output/public
+      env:
+        NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+    
+    - name: Run post-deployment tests
+      run: |
+        # Wait for deployment to be available
+        sleep 30
+        
+        # Test critical endpoints
+        curl -f ${{ secrets.SITE_URL }} || exit 1
+        curl -f ${{ secrets.SITE_URL }}/api/db/health || exit 1
+      continue-on-error: true
+    
+    - name: Notify deployment success
+      if: success()
+      run: |
+        echo "🚀 Deployment successful!"
+        echo "Site URL: ${{ secrets.SITE_URL }}"
+        echo "Deployment time: $(date)"
+    
+    - name: Notify deployment failure
+      if: failure()
+      run: |
+        echo "❌ Deployment failed!"
+        echo "Please check the logs and try again."
+        exit 1
+
+  post-deploy-tests:
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: success()
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x'
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Run end-to-end tests
+      run: |
+        # Install Playwright
+        npx playwright install --with-deps
+        
+        # Run E2E tests against production
+        npm run test:e2e
+      env:
+        BASE_URL: ${{ secrets.SITE_URL }}
+      continue-on-error: true
+    
+    - name: Run Lighthouse audit on production
+      run: |
+        npm install -g @lhci/cli@0.12.x
+        lhci autorun --upload.target=temporary-public-storage
+      env:
+        LHCI_BUILD_CONTEXT__CURRENT_HASH: ${{ github.sha }}
+        LHCI_BUILD_CONTEXT__COMMIT_TIME: ${{ github.event.head_commit.timestamp }}
+        LHCI_BUILD_CONTEXT__CURRENT_BRANCH: ${{ github.ref_name }}
+        LHCI_BUILD_CONTEXT__COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+      continue-on-error: true
+    
+    - name: Check site performance
+      run: |
+        # Basic performance check
+        response_time=$(curl -o /dev/null -s -w '%{time_total}' ${{ secrets.SITE_URL }})
+        echo "Response time: ${response_time}s"
+        
+        # Fail if response time is too slow (> 3 seconds)
+        if (( $(echo "$response_time > 3.0" | bc -l) )); then
+          echo "❌ Site is too slow (${response_time}s > 3.0s)"
+          exit 1
+        else
+          echo "✅ Site performance is good (${response_time}s)"
+        fi
+      continue-on-error: true
+
+  cleanup:
+    runs-on: ubuntu-latest
+    needs: [deploy, post-deploy-tests]
+    if: always()
+    
+    steps:
+    - name: Clean up old deployments
+      run: |
+        echo "🧹 Cleaning up old deployments and artifacts"
+        # This would typically involve API calls to clean up old preview deployments
+        # For now, we'll just log the action
+        echo "Cleanup completed"
+    
+    - name: Update deployment status
+      run: |
+        if [[ "${{ needs.deploy.result }}" == "success" ]]; then
+          echo "✅ Production deployment successful"
+          echo "🔗 Live at: ${{ secrets.SITE_URL }}"
+        else
+          echo "❌ Production deployment failed"
+        fi
+

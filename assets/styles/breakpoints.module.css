@@ -1,0 +1,269 @@
+/* Responsive breakpoints following mobile-first design principles */
+
+/* Breakpoint variables */
+:root {
+  --breakpoint-sm: 640px;   /* Small devices (landscape phones) */
+  --breakpoint-md: 768px;   /* Medium devices (tablets) */
+  --breakpoint-lg: 1024px;  /* Large devices (laptops) */
+  --breakpoint-xl: 1280px;  /* Extra large devices (desktops) */
+  --breakpoint-2xl: 1536px; /* 2X large devices (large desktops) */
+}
+
+/* Mobile-first responsive utilities */
+
+/* Small devices and up (640px+) */
+@media (min-width: 640px) {
+  .sm\:block { display: block; }
+  .sm\:flex { display: flex; }
+  .sm\:hidden { display: none; }
+  .sm\:grid { display: grid; }
+  
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:flex-col { flex-direction: column; }
+  
+  .sm\:justify-start { justify-content: flex-start; }
+  .sm\:justify-center { justify-content: center; }
+  .sm\:justify-end { justify-content: flex-end; }
+  .sm\:justify-between { justify-content: space-between; }
+  
+  .sm\:items-start { align-items: flex-start; }
+  .sm\:items-center { align-items: center; }
+  .sm\:items-end { align-items: flex-end; }
+  
+  .sm\:text-left { text-align: left; }
+  .sm\:text-center { text-align: center; }
+  .sm\:text-right { text-align: right; }
+  
+  .sm\:w-auto { width: auto; }
+  .sm\:w-full { width: 100%; }
+  .sm\:w-1\/2 { width: 50%; }
+  .sm\:w-1\/3 { width: 33.333333%; }
+  .sm\:w-2\/3 { width: 66.666667%; }
+  .sm\:w-1\/4 { width: 25%; }
+  .sm\:w-3\/4 { width: 75%; }
+  
+  .sm\:gap-sm { gap: var(--spacing-sm); }
+  .sm\:gap-md { gap: var(--spacing-md); }
+  .sm\:gap-lg { gap: var(--spacing-lg); }
+  
+  .sm\:p-sm { padding: var(--spacing-sm); }
+  .sm\:p-md { padding: var(--spacing-md); }
+  .sm\:p-lg { padding: var(--spacing-lg); }
+  
+  .sm\:m-sm { margin: var(--spacing-sm); }
+  .sm\:m-md { margin: var(--spacing-md); }
+  .sm\:m-lg { margin: var(--spacing-lg); }
+}
+
+/* Medium devices and up (768px+) */
+@media (min-width: 768px) {
+  .md\:block { display: block; }
+  .md\:flex { display: flex; }
+  .md\:hidden { display: none; }
+  .md\:grid { display: grid; }
+  
+  .md\:flex-row { flex-direction: row; }
+  .md\:flex-col { flex-direction: column; }
+  
+  .md\:justify-start { justify-content: flex-start; }
+  .md\:justify-center { justify-content: center; }
+  .md\:justify-end { justify-content: flex-end; }
+  .md\:justify-between { justify-content: space-between; }
+  
+  .md\:items-start { align-items: flex-start; }
+  .md\:items-center { align-items: center; }
+  .md\:items-end { align-items: flex-end; }
+  
+  .md\:text-left { text-align: left; }
+  .md\:text-center { text-align: center; }
+  .md\:text-right { text-align: right; }
+  
+  .md\:w-auto { width: auto; }
+  .md\:w-full { width: 100%; }
+  .md\:w-1\/2 { width: 50%; }
+  .md\:w-1\/3 { width: 33.333333%; }
+  .md\:w-2\/3 { width: 66.666667%; }
+  .md\:w-1\/4 { width: 25%; }
+  .md\:w-3\/4 { width: 75%; }
+  
+  .md\:gap-sm { gap: var(--spacing-sm); }
+  .md\:gap-md { gap: var(--spacing-md); }
+  .md\:gap-lg { gap: var(--spacing-lg); }
+  
+  .md\:p-sm { padding: var(--spacing-sm); }
+  .md\:p-md { padding: var(--spacing-md); }
+  .md\:p-lg { padding: var(--spacing-lg); }
+  
+  .md\:m-sm { margin: var(--spacing-sm); }
+  .md\:m-md { margin: var(--spacing-md); }
+  .md\:m-lg { margin: var(--spacing-lg); }
+  
+  /* Grid system for medium screens */
+  .md\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Large devices and up (1024px+) */
+@media (min-width: 1024px) {
+  .lg\:block { display: block; }
+  .lg\:flex { display: flex; }
+  .lg\:hidden { display: none; }
+  .lg\:grid { display: grid; }
+  
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:flex-col { flex-direction: column; }
+  
+  .lg\:justify-start { justify-content: flex-start; }
+  .lg\:justify-center { justify-content: center; }
+  .lg\:justify-end { justify-content: flex-end; }
+  .lg\:justify-between { justify-content: space-between; }
+  
+  .lg\:items-start { align-items: flex-start; }
+  .lg\:items-center { align-items: center; }
+  .lg\:items-end { align-items: flex-end; }
+  
+  .lg\:text-left { text-align: left; }
+  .lg\:text-center { text-align: center; }
+  .lg\:text-right { text-align: right; }
+  
+  .lg\:w-auto { width: auto; }
+  .lg\:w-full { width: 100%; }
+  .lg\:w-1\/2 { width: 50%; }
+  .lg\:w-1\/3 { width: 33.333333%; }
+  .lg\:w-2\/3 { width: 66.666667%; }
+  .lg\:w-1\/4 { width: 25%; }
+  .lg\:w-3\/4 { width: 75%; }
+  
+  .lg\:gap-sm { gap: var(--spacing-sm); }
+  .lg\:gap-md { gap: var(--spacing-md); }
+  .lg\:gap-lg { gap: var(--spacing-lg); }
+  
+  .lg\:p-sm { padding: var(--spacing-sm); }
+  .lg\:p-md { padding: var(--spacing-md); }
+  .lg\:p-lg { padding: var(--spacing-lg); }
+  
+  .lg\:m-sm { margin: var(--spacing-sm); }
+  .lg\:m-md { margin: var(--spacing-md); }
+  .lg\:m-lg { margin: var(--spacing-lg); }
+  
+  /* Grid system for large screens */
+  .lg\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* Extra large devices and up (1280px+) */
+@media (min-width: 1280px) {
+  .xl\:block { display: block; }
+  .xl\:flex { display: flex; }
+  .xl\:hidden { display: none; }
+  .xl\:grid { display: grid; }
+  
+  .xl\:flex-row { flex-direction: row; }
+  .xl\:flex-col { flex-direction: column; }
+  
+  .xl\:justify-start { justify-content: flex-start; }
+  .xl\:justify-center { justify-content: center; }
+  .xl\:justify-end { justify-content: flex-end; }
+  .xl\:justify-between { justify-content: space-between; }
+  
+  .xl\:items-start { align-items: flex-start; }
+  .xl\:items-center { align-items: center; }
+  .xl\:items-end { align-items: flex-end; }
+  
+  .xl\:text-left { text-align: left; }
+  .xl\:text-center { text-align: center; }
+  .xl\:text-right { text-align: right; }
+  
+  .xl\:w-auto { width: auto; }
+  .xl\:w-full { width: 100%; }
+  .xl\:w-1\/2 { width: 50%; }
+  .xl\:w-1\/3 { width: 33.333333%; }
+  .xl\:w-2\/3 { width: 66.666667%; }
+  .xl\:w-1\/4 { width: 25%; }
+  .xl\:w-3\/4 { width: 75%; }
+  
+  .xl\:gap-sm { gap: var(--spacing-sm); }
+  .xl\:gap-md { gap: var(--spacing-md); }
+  .xl\:gap-lg { gap: var(--spacing-lg); }
+  
+  .xl\:p-sm { padding: var(--spacing-sm); }
+  .xl\:p-md { padding: var(--spacing-md); }
+  .xl\:p-lg { padding: var(--spacing-lg); }
+  
+  .xl\:m-sm { margin: var(--spacing-sm); }
+  .xl\:m-md { margin: var(--spacing-md); }
+  .xl\:m-lg { margin: var(--spacing-lg); }
+  
+  /* Grid system for extra large screens */
+  .xl\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .xl\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .xl\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .xl\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .xl\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+/* 2X large devices and up (1536px+) */
+@media (min-width: 1536px) {
+  .2xl\:block { display: block; }
+  .2xl\:flex { display: flex; }
+  .2xl\:hidden { display: none; }
+  .2xl\:grid { display: grid; }
+  
+  .2xl\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .2xl\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .2xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .2xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .2xl\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .2xl\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .2xl\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+/* Container queries for component-level responsive design */
+@container (min-width: 320px) {
+  .container-sm\:flex { display: flex; }
+  .container-sm\:block { display: block; }
+}
+
+@container (min-width: 640px) {
+  .container-md\:flex { display: flex; }
+  .container-md\:grid { display: grid; }
+  .container-md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (min-width: 1024px) {
+  .container-lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .container-lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Print-specific responsive styles */
+@media print {
+  .print\:hidden { display: none !important; }
+  .print\:block { display: block !important; }
+  .print\:flex { display: flex !important; }
+  
+  .print\:text-sm { font-size: var(--font-size-sm) !important; }
+  .print\:text-md { font-size: var(--font-size-md) !important; }
+  
+  .print\:p-0 { padding: 0 !important; }
+  .print\:m-0 { margin: 0 !important; }
+}
+
+/* Orientation-based responsive styles */
+@media (orientation: landscape) {
+  .landscape\:flex-row { flex-direction: row; }
+  .landscape\:hidden { display: none; }
+}
+
+@media (orientation: portrait) {
+  .portrait\:flex-col { flex-direction: column; }
+  .portrait\:hidden { display: none; }
+}
+
